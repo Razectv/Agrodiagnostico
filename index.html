@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>AgroDiag IA — V5</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#05090d;color:#f3f7f9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}body{min-height:100vh}
+.app{max-width:540px;margin:auto;min-height:100vh;background:radial-gradient(circle at 85% -5%,rgba(115,180,46,.18),transparent 30%),linear-gradient(#0a1117,#060b0f);padding-bottom:28px}
+header{position:sticky;top:0;z-index:5;padding:14px 16px;background:rgba(6,12,17,.92);backdrop-filter:blur(18px);border-bottom:1px solid #ffffff10}
+.brand{display:flex;align-items:center;justify-content:space-between}.left{display:flex;gap:10px;align-items:center}.logo{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#a4df57,#4c851c);font-size:21px}.brand h1{margin:0;font-size:17px}.brand p{margin:2px 0 0;color:#81909b;font-size:9px}.online{font-size:8px;color:#a7d878;border:1px solid #8fcd4a33;padding:6px 8px;border-radius:99px}
+main{padding:16px}.hero{padding:9px 2px 17px}.eyebrow{color:#9fd45d;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.hero h2{font-size:30px;line-height:1.03;letter-spacing:-.045em;margin:7px 0}.hero p,.muted{color:#8a99a4;font-size:11px;line-height:1.5}
+.card{background:linear-gradient(145deg,#131d26f7,#0a1117f7);border:1px solid #8ca4b31f;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 14px 38px #0004}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.title{font-size:13px;font-weight:900}.tag{font-size:8px;color:#758692;border:1px solid #293944;padding:5px 7px;border-radius:99px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.label{display:block;color:#72838f;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.09em;margin:0 0 7px}.input,.select{width:100%;border:1px solid #2a3945;border-radius:13px;background:#080f15;color:#f2f6f8;padding:13px;outline:0}.input{font-size:16px;font-weight:800}.input:focus,.select:focus{border-color:#76b539}
+.upload{display:flex;align-items:center;gap:11px;padding:14px;border:1px dashed #344754;border-radius:15px;background:#091117}.uploadIcon{width:39px;height:39px;border-radius:12px;background:#17231a;display:grid;place-items:center}.upload strong{display:block;font-size:11px}.upload small{display:block;color:#71818d;font-size:9px;margin-top:3px}.upload input{display:none}.preview{width:100%;max-height:180px;object-fit:contain;border-radius:12px;margin-top:9px;background:#060b0f}
+.ai{margin-top:11px;padding:12px;border-radius:16px;background:#71af3014;border:1px solid #8fcb4829}.airow{display:flex;gap:9px;align-items:center}.orb{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#c9ef8d,#6dad2f 55%,#315914)}.aititle{font-size:11px;font-weight:900}.aisub{font-size:9px;color:#7d8d98}.aifoot{margin-top:8px;color:#7b8b96;font-size:9px;line-height:1.45}
+.primary{width:100%;border:0;border-radius:14px;margin-top:11px;padding:15px;background:linear-gradient(135deg,#a0dd53,#5b9725);color:#071006;font-weight:950;font-size:11px}.status{display:flex;gap:8px;align-items:center;color:#91a0aa;font-size:10px;margin-top:10px}.dot{width:7px;height:7px;border-radius:50%;background:#88cc44;box-shadow:0 0 9px #88cc44}
+.hidden{display:none!important}.badge{display:inline-flex;padding:6px 9px;border-radius:99px;background:#ca43361a;border:1px solid #ff6f6033;color:#ff9d92;font-size:8px;font-weight:950}.code{font-size:27px;font-weight:950;margin:7px 0 5px}.infoGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.info{background:#080f15;border:1px solid #7e99a814;border-radius:13px;padding:10px}.info span{display:block;color:#687985;font-size:8px;text-transform:uppercase;font-weight:900}.info b{display:block;margin-top:5px;font-size:10px}
+.answer{font-size:11px;color:#bdc9d0;line-height:1.55}.confidence{margin-top:9px;padding:9px;border-radius:11px;background:#080f15;color:#91a1ac;font-size:9px}.steps{display:flex;flex-direction:column;gap:8px}.step{display:flex;gap:10px;padding:12px;border:1px solid #253540;border-radius:15px;background:#080f15}.num{min-width:29px;height:29px;border-radius:10px;display:grid;place-items:center;background:#1c2d17;color:#a8d969;font-size:10px;font-weight:950}.step h4{margin:0 0 4px;font-size:11px}.step p{margin:0;color:#899aa5;font-size:9px;line-height:1.5}.source{display:inline-block;margin:4px 3px 0 0;padding:5px 7px;border:1px solid #2a3b46;border-radius:99px;color:#8ea0aa;font-size:8px;background:#0a1218}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.secondary{border:1px solid #2c3c48;background:#101a22;color:#e7eef2;border-radius:12px;padding:10px 12px;font-size:10px;font-weight:800}.full{width:100%;text-align:left;margin-top:7px}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99;background:#e9f2e3;color:#15210d;padding:10px 13px;border-radius:12px;font-size:10px;font-weight:900}
+footer{text-align:center;color:#4d606c;font-size:8px;padding:4px 20px}
+@media(min-width:541px){body{padding:18px 0}.app{border-radius:27px;overflow:hidden;box-shadow:0 25px 80px #0009}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="left"><div class="logo">🚜</div><div><h1>AgroDiag IA</h1><p>Diagnóstico inteligente de máquinas</p></div></div><div class="online">● V5</div></div></header>
+<main>
+<section class="hero"><div class="eyebrow">Motor real • V5</div><h2>Do código ao diagnóstico.</h2><p>Agora o botão de análise conversa com um backend. A chave da API fica protegida no servidor.</p></section>
+
+<section class="card">
+<div class="top"><div class="title">Nova análise</div><div class="tag">01 / 04</div></div>
+<label class="label">Código de falha</label><input id="code" class="input" inputmode="decimal" value="516736.04" placeholder="Ex.: 516736.04">
+<div style="height:11px"></div>
+<div class="grid">
+<div><label class="label">Marca</label><select id="brand" class="select"><option>John Deere</option><option>Case IH</option><option>New Holland</option><option>Massey Ferguson</option><option>Jacto</option></select></div>
+<div><label class="label">Modelo</label><select id="model" class="select"><option>S790</option><option>S785</option><option>S780</option><option>S770</option><option>S760</option><option>M4030</option><option>R4030</option><option>R4040</option></select></div>
+</div>
+<div style="height:11px"></div>
+<label class="label">Sistema</label><select id="system" class="select"><option>Todos os sistemas</option><option>Motor</option><option>Transmissão</option><option>Hidráulico</option><option>Elétrico / Eletrônico</option><option>Chassi</option><option>Colheita</option><option>Plataforma</option></select>
+<div style="height:11px"></div>
+<label class="label">Foto do código</label>
+<label class="upload"><span class="uploadIcon">📷</span><span><strong>Fotografar / escolher imagem</strong><small>A análise visual será ativada na próxima etapa</small></span><input id="photo" type="file" accept="image/*" capture="environment"></label>
+<img id="preview" class="preview hidden">
+<div class="ai"><div class="airow"><div class="orb">✦</div><div><div class="aititle">Motor de diagnóstico</div><div class="aisub">Backend seguro + IA</div></div></div><div class="aifoot">O primeiro código conhecido é tratado pela base técnica local. Outros códigos podem ser enviados ao modelo configurado.</div></div>
+<button id="analyze" class="primary">🔎 ANALISAR CÓDIGO</button>
+<div id="loading" class="status hidden"><span class="dot"></span><span>Consultando o motor...</span></div>
+</section>
+
+<section class="card"><div class="top"><div class="title">🕘 Histórico</div><button id="clear" class="secondary">Limpar</button></div><div id="history" class="muted">Nenhuma análise salva.</div></section>
+
+<section id="result" class="hidden">
+<section class="card"><span class="badge">⚠️ RESULTADO</span><div id="rCode" class="code"></div><div id="rDesc" class="muted"></div><div class="infoGrid"><div class="info"><span>Máquina</span><b id="rMachine"></b></div><div class="info"><span>CC#</span><b id="rCC"></b></div><div class="info"><span>Componente</span><b id="rComponent"></b></div><div class="info"><span>Sistema</span><b id="rSystem"></b></div><div class="info"><span>Limite</span><b id="rLimit"></b></div><div class="info"><span>Conector</span><b id="rConnector"></b></div></div></section>
+<section class="card"><div class="top"><div class="title">✦ Análise</div><div class="tag" id="sourceTag">BASE</div></div><div id="answer" class="answer"></div><div id="sources"></div></section>
+<section class="card"><div class="top"><div class="title">🔧 Passo a passo</div><div class="tag">TESTES</div></div><div id="steps" class="steps"></div></section>
+<section class="actions"><button id="share" class="secondary">📤 Compartilhar</button><button id="new" class="secondary">↩ Nova análise</button></section>
+</section>
+</main><footer>AgroDiag IA • V5 • Backend seguro</footer>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const $=id=>document.getElementById(id);
+const hist=()=>{try{return JSON.parse(localStorage.getItem("agrodiag_v5")||"[]")}catch(e){return[]}};
+function renderHist(){const h=hist(),box=$("history");if(!h.length){box.textContent="Nenhuma análise salva.";return}box.innerHTML="";h.forEach(x=>{const b=document.createElement("button");b.className="secondary full";b.innerHTML="<b>"+x.code+"</b><br><small style='color:#778894'>"+x.machine+" • "+x.system+"</small>";b.onclick=()=>{$("code").value=x.code;$("brand").value=x.brand;$("model").value=x.model;$("system").value=x.system;$("analyze").click()};box.appendChild(b)})}
+function toast(t){const x=$("toast");x.textContent=t;x.classList.remove("hidden");setTimeout(()=>x.classList.add("hidden"),2200)}
+function render(d,code,machine,source){
+$("rCode").textContent=code;$("rDesc").textContent=d.description||d.desc||"";
+$("rMachine").textContent=machine;$("rCC").textContent=d.cc||"A confirmar";$("rComponent").textContent=d.component||"A confirmar";$("rSystem").textContent=d.system||"A confirmar";$("rLimit").textContent=d.limit||"A confirmar";$("rConnector").textContent=d.connector||"A confirmar";
+$("sourceTag").textContent=source==="openai"?"IA":"BASE";
+$("answer").innerHTML="<b>"+(source==="openai"?"Resposta da IA":"Diagnóstico da base")+"</b><br>"+(d.summary||d.text||"")+(d.confidence?"<div class='confidence'>Confiança: "+d.confidence+"</div>":"");
+$("sources").innerHTML=(d.sources||[]).map(x=>"<span class='source'>✓ "+x+"</span>").join("");
+$("steps").innerHTML=(d.tests||[]).map((x,i)=>"<div class='step'><div class='num'>"+(i+1)+"</div><div><h4>Etapa "+(i+1)+"</h4><p>"+x+"</p></div></div>").join("");
+}
+$("photo").onchange=e=>{const f=e.target.files[0];if(f){$("preview").src=URL.createObjectURL(f);$("preview").classList.remove("hidden")}};
+$("analyze").onclick=async()=>{
+const code=$("code").value.trim();if(!code){toast("Digite um código primeiro.");return}
+$("loading").classList.remove("hidden");$("result").classList.add("hidden");
+try{
+const r=await fetch("/api/diagnosticar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,brand:$("brand").value,model:$("model").value,system:$("system").value})});
+const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.error||"Não foi possível analisar.");
+if(j.data){render(j.data,code,j.machine,j.source)}else{render({summary:j.text,tests:["Revise a resposta técnica e confirme os valores na documentação específica antes de executar o teste."],sources:["OpenAI API"]},code,j.machine,j.source)}
+const h=hist().filter(x=>x.code!==code);h.unshift({code,brand:$("brand").value,model:$("model").value,system:$("system").value,machine:j.machine});localStorage.setItem("agrodiag_v5",JSON.stringify(h.slice(0,8)));renderHist();
+$("result").classList.remove("hidden");$("result").scrollIntoView({behavior:"smooth"});
+}catch(e){toast(e.message)}
+finally{$("loading").classList.add("hidden")}
+};
+$("clear").onclick=()=>{localStorage.removeItem("agrodiag_v5");renderHist();toast("Histórico limpo.")};
+$("new").onclick=()=>{$("result").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});$("code").focus()};
+$("share").onclick=async()=>{const text="AgroDiag IA\\nCódigo: "+$("rCode").textContent+"\\nMáquina: "+$("rMachine").textContent+"\\n"+$("rDesc").textContent;try{if(navigator.share){await navigator.share({title:"AgroDiag IA",text});}else{await navigator.clipboard.writeText(text);toast("Diagnóstico copiado.")}}catch(e){}};
+renderHist();
+</script>
+</body>
+</html>
