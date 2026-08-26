@@ -11,7 +11,9 @@ const client = process.env.OPENAI_API_KEY ? new OpenAI({ apiKey: process.env.OPE
 
 app.use(express.json({ limit: "10mb" }));
 app.use(express.static(path.join(__dirname, "public")));
-
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
 const demo = {
   "516736.04": {
     description: "Tensão do sensor de posição de inclinação longitudinal do chassi abaixo do limite.",
